@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "down_up_down",
+      "front_man": "reevaluator",
+      "aliases": [
+        "down_up_down",
+        "reevaluator"
+      ],
+      "url": "down_up_down"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

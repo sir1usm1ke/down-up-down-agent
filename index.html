@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Down-Up-Down Re-evaluator</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <h1>Down-Up-Down Re-evaluator</h1>
+  <p>Point it at anything. It reads the target top-down, rebuilds it from the bottom on the facts you actually hold, then synthesizes the honest next steps.</p>
+</header>
+<main>
+  <section id="method">
+    <h2>The method</h2>
+    <ol>
+      <li><strong>Top-down read.</strong> The target as you gave it, and the assumptions built into it. No advice yet.</li>
+      <li><strong>Bottom-up rebuild.</strong> One small question at a time, gathering only what you actually know, have, want and can do. An "I don't know" is a fact too.</li>
+      <li><strong>Top-down synthesis.</strong> The target re-evaluated against the ground: what holds, what does not, the honest next steps, each with the right tool named.</li>
+    </ol>
+    <p>Built with Fo, made for Michael. The thinking is written up in the <a href="https://github.com/sir1usm1ke/down-up-down">down-up-down paper and repo</a>.</p>
+  </section>
+  <section id="session">
+    <h2>Manual controls</h2>
+    <p>These controls and the assistant share one session. Use either; the view below shows both.</p>
+    <label for="dud-goal">Goal</label>
+    <input id="dud-goal" type="text" placeholder="the target, in one short sentence" maxlength="400">
+    <button id="dud-set-goal" type="button">Set the goal</button>
+    <label for="dud-finding-label">Ground fact label</label>
+    <input id="dud-finding-label" type="text" placeholder="budget, existing skill, constraint" maxlength="80">
+    <label for="dud-finding-detail">Ground fact detail</label>
+    <input id="dud-finding-detail" type="text" placeholder="what is actually true" maxlength="600">
+    <button id="dud-add-finding" type="button">Record the fact</button>
+    <label for="dud-step">Step</label>
+    <input id="dud-step" type="text" placeholder="the next honest step" maxlength="600">
+    <button id="dud-add-step" type="button">Record the step</button>
+    <button id="dud-reset" type="button" class="danger">Clear the session</button>
+    <p id="dud-note" role="status"></p>
+    <dl>
+      <dt>Goal</dt><dd id="dud-goal-view">(no goal set yet)</dd>
+      <dt>Ground facts</dt><dd id="dud-findings-view">(no ground facts yet)</dd>
+      <dt>Steps</dt><dd id="dud-steps-view">(no steps yet)</dd>
+    </dl>
+  </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the re-evaluator</h2>
+    <p>Point it at anything and it works the loop with you, one phase at a time.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Prepared with Fo, made for Michael. First scaffold for the Open Agentic Web Challenge.</p>
+</footer>
+</body>
+</html>

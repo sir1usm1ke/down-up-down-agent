@@ -1,0 +1,74 @@
+{
+  "brand": "Down-Up-Down Re-evaluator",
+  "networks": [
+    {
+      "name": "down_up_down",
+      "front_man": "reevaluator",
+      "hocon": "./down_up_down.network.json",
+      "description": "Re-evaluate anything you point it at: a top-down read, a bottom-up rebuild from the facts you actually hold, and a top-down synthesis with honest next steps.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Re-evaluate this goal: find the best price on a standing desk under 400 dollars.",
+        "Here is my plan to learn Spanish; take it apart from the bottom and rebuild it from what I actually know.",
+        "Re-evaluate my job search the way you would a shopping decision.",
+        "What can this site not do?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no partner sites yet."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "down_up_down",
+    "front_man": "reevaluator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#d9a05b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "down_up_down",
+        "front_man": "reevaluator",
+        "aliases": ["down_up_down", "reevaluator"],
+        "url": "down_up_down"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_session_state",
+      "set_goal",
+      "record_finding",
+      "record_step",
+      "reset_session"
+    ]
+  }
+}

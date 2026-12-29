@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "down_up_down"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
